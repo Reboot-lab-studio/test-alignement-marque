@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test d'alignement de marque personnelle</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sage:#4A6B5D;--sage-light:#8FA89B;--sage-pale:#E8EDE9;--dark:#0F1F1F;--dark2:#1A2E2A;--cream:#F5F2ED;--white:#FFFFFF;--red:#C45B4A;--amber:#D4943A;--green:#4A8B6B;--text:#2C2C2C;--text-light:#6B6B6B;--border:#D5D0C8;--shadow:rgba(15,31,31,0.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.container{max-width:820px;margin:0 auto;padding:0 24px}
+header{background:linear-gradient(135deg,var(--dark),var(--dark2));padding:60px 0 50px;text-align:center;position:relative;overflow:hidden}
+header::before{content:'03';position:absolute;font-family:'DM Serif Display',serif;font-size:300px;color:rgba(255,255,255,0.03);top:-40px;right:-20px;pointer-events:none}
+header .badge{display:inline-block;background:var(--sage);color:var(--white);font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:6px 18px;border-radius:20px;margin-bottom:20px}
+header h1{font-family:'DM Serif Display',serif;color:var(--white);font-size:clamp(28px,5vw,42px);font-weight:400;margin-bottom:12px;line-height:1.2}
+header p{color:var(--sage-light);font-size:16px;max-width:560px;margin:0 auto}
+.intro{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:32px;margin:-24px auto 40px;max-width:820px;box-shadow:0 4px 24px var(--shadow);position:relative;z-index:2}
+.intro h2{font-family:'DM Serif Display',serif;font-size:22px;color:var(--sage);margin-bottom:12px}
+.intro p{font-size:15px;color:var(--text-light);margin-bottom:8px}
+.stats{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap}
+.stat{flex:1;min-width:100px;text-align:center;padding:14px;background:var(--sage-pale);border-radius:8px}
+.stat strong{display:block;font-family:'DM Serif Display',serif;font-size:28px;color:var(--sage)}
+.stat span{font-size:12px;color:var(--text-light)}
+.progress-bar{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:16px 28px;margin-bottom:28px;position:sticky;top:8px;z-index:100;box-shadow:0 4px 24px var(--shadow)}
+.progress-bar .label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--text-light);margin-bottom:8px}
+.progress-track{height:6px;background:var(--sage-pale);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--sage-light),var(--sage));border-radius:3px;transition:width .4s;width:0%}
+.dim-dots{display:flex;gap:8px;margin-top:10px}
+.dim-dot{flex:1;height:4px;border-radius:2px;background:var(--sage-pale);transition:background .3s}
+.dim-dot.done{background:var(--sage)}.dim-dot.active{background:var(--sage-light)}
+.dim-section{background:var(--white);border:1px solid var(--border);border-radius:12px;margin-bottom:24px;overflow:hidden;box-shadow:0 2px 12px var(--shadow);display:none}
+.dim-section.active{display:block;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.dim-hdr{padding:28px 32px 20px;border-bottom:1px solid var(--border)}
+.dim-hdr .num{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--sage);margin-bottom:4px}
+.dim-hdr h3{font-family:'DM Serif Display',serif;font-size:26px;color:var(--dark);margin-bottom:6px}
+.dim-hdr p{font-size:14px;color:var(--text-light)}
+.qblock{padding:24px 32px;border-bottom:1px solid rgba(0,0,0,0.04)}
+.qblock:last-of-type{border-bottom:none}
+.qtxt{font-size:15px;font-weight:600;color:var(--text);margin-bottom:10px;line-height:1.5}
+.qhelp{font-size:13px;color:var(--text-light);font-style:italic;margin-bottom:12px}
+.likert{display:flex;gap:8px;flex-wrap:wrap}
+.likert label{flex:1;min-width:80px;text-align:center;padding:10px 6px;border:2px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;color:var(--text-light);background:var(--white)}
+.likert label:hover{border-color:var(--sage-light);color:var(--sage);background:var(--sage-pale)}
+.likert input{display:none}
+.likert label.selected{border-color:var(--sage);background:var(--sage);color:var(--white)}
+.open-field{width:100%;border:2px solid var(--border);border-radius:8px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;resize:vertical;min-height:70px;transition:border-color .2s;background:var(--white)}
+.open-field:focus{outline:none;border-color:var(--sage)}
+.nav-buttons{display:flex;justify-content:space-between;padding:20px 32px;background:var(--sage-pale)}
+.btn{padding:12px 28px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:all .2s}
+.btn-prev{background:var(--white);color:var(--text);border:1px solid var(--border)}.btn-prev:hover{background:var(--cream)}
+.btn-next{background:var(--sage);color:var(--white)}.btn-next:hover{background:var(--dark2)}
+.btn-submit{background:var(--dark);color:var(--white);padding:14px 36px;font-size:15px}.btn-submit:hover{background:var(--sage)}
+.btn-dl{background:var(--dark);color:var(--white);padding:12px 28px}.btn-dl:hover{background:var(--sage)}
+.warning{color:var(--red);font-size:13px;font-weight:600;padding:8px 32px;display:none}
+/* ── RESULTS ── */
+#results{display:none;animation:fadeIn .5s}
+.res-header{background:linear-gradient(135deg,var(--dark),var(--dark2));border-radius:12px;padding:40px 32px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
+.res-header::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(143,168,155,0.15),transparent);top:-100px;right:-60px}
+.score-circle{width:140px;height:140px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;position:relative}
+.score-ring{position:absolute;top:0;left:0;width:140px;height:140px;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:4}
+.score-ring .bg{stroke:rgba(255,255,255,0.1)}
+.score-ring .fg{stroke:var(--sage-light);stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+.score-circle .number{font-family:'DM Serif Display',serif;font-size:48px;color:var(--white);line-height:1;position:relative;z-index:1}
+.score-circle .of{font-size:14px;color:var(--sage-light);position:relative;z-index:1}
+.res-header h2{font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);margin-bottom:8px}
+.res-header p{color:var(--sage-light);font-size:15px;max-width:500px;margin:0 auto}
+.profile-badge{display:inline-block;padding:6px 20px;border-radius:20px;font-weight:700;font-size:14px;margin-bottom:16px}
+.profile-danger{background:rgba(196,91,74,0.2);color:#FF8A7A}
+.profile-warning{background:rgba(212,148,58,0.2);color:#FFB85C}
+.profile-good{background:rgba(74,139,107,0.2);color:#7CCBA4}
+.profile-excellent{background:rgba(74,107,139,0.2);color:#7CB4CC}
+.radar-section{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:32px;margin-bottom:24px;text-align:center}
+.radar-section h3{font-family:'DM Serif Display',serif;font-size:22px;color:var(--dark);margin-bottom:20px}
+canvas#radar{max-width:380px;margin:0 auto;display:block}
+.dim-result{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px 32px;margin-bottom:16px}
+.dim-result-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.dim-result-hdr h4{font-family:'DM Serif Display',serif;font-size:20px;color:var(--dark)}
+.score-badge{padding:4px 14px;border-radius:20px;font-size:14px;font-weight:700}
+.sc-high{background:#E8F5E9;color:var(--green)}.sc-mid{background:#FFF8E1;color:var(--amber)}.sc-low{background:#FFEBEE;color:var(--red)}
+.bar-track{height:8px;background:var(--sage-pale);border-radius:4px;margin-bottom:12px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;transition:width 1s}
+.dim-result p{font-size:14px;color:var(--text-light);line-height:1.6}
+.diagnostic{margin-top:12px;padding:16px;background:var(--sage-pale);border-radius:8px;border-left:4px solid var(--sage)}
+.diagnostic strong{color:var(--sage);display:block;margin-bottom:4px;font-size:14px}
+.diagnostic p{font-size:13px;margin-top:4px}
+.action-plan{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:28px 32px;margin-bottom:24px}
+.action-plan h3{font-family:'DM Serif Display',serif;font-size:22px;color:var(--dark);margin-bottom:16px}
+.action-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,0.05)}
+.action-item:last-child{border-bottom:none}
+.action-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.action-item h5{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.action-item p{font-size:13px;color:var(--text-light)}
+.dl-section{text-align:center;padding:32px 0 60px}
+.dl-section p{font-size:14px;color:var(--text-light);margin-bottom:16px}
+footer{text-align:center;padding:30px;font-size:12px;color:var(--text-light);border-top:1px solid var(--border)}
+@media(max-width:600px){.likert{flex-direction:column}.likert label{min-width:100%}.stats{flex-direction:column}.qblock{padding:20px 20px}.dim-hdr{padding:24px 20px}.nav-buttons{padding:16px 20px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="container">
+<div class="badge">Chapitre 3</div>
+<h1>Test d'alignement de marque</h1>
+<p>Évaluez si vous construisez une marque durable que vous aimez réellement. 24 questions, 4 dimensions, un diagnostic complet.</p>
+</div>
+</header>
+
+<div class="container">
+
+<div class="intro">
+<h2>Pourquoi ce test ?</h2>
+<p>60 % des créateurs abandonnent en moins de 6 mois. La première cause n'est pas le manque de talent ou de stratégie. C'est le désalignement : ils construisent une marque qu'ils finissent par détester.</p>
+<p>Ce test mesure votre risque sur 4 dimensions et vous donne un plan d'action concret.</p>
+<div class="stats">
+<div class="stat"><strong>24</strong><span>Questions</span></div>
+<div class="stat"><strong>4</strong><span>Dimensions</span></div>
+<div class="stat"><strong>~10 min</strong><span>Durée</span></div>
+<div class="stat"><strong>120</strong><span>Score max</span></div>
+</div>
+</div>
+
+<div class="progress-bar" id="progressBar">
+<div class="label"><span id="pLabel">Dimension 1 sur 4</span><span id="pPct">0 %</span></div>
+<div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+<div class="dim-dots" id="dimDots"></div>
+</div>
+
+<div id="quiz"></div>
+<div id="results"></div>
+
+</div>
+
+<footer>Chapitre 3 · Construire une marque qui ne vous consume pas</footer>
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const DIMS = [
+  { key:'F', icon:'🪞', title:'Fierté', subtitle:'Êtes-vous fier de la marque que vous construisez ? La fierté est le premier indicateur de durabilité : ce que vous n\'assumez pas, vous finirez par l\'abandonner.',
+    questions:[
+      {id:'f1',text:'Si votre meilleur ami voyait votre dernier contenu publié, en seriez-vous fier ?',help:'Pensez à une personne précise dont le jugement compte pour vous.',labels:['Pas du tout','Plutôt non','Mitigé','Plutôt oui','Absolument']},
+      {id:'f2',text:'Enverriez-vous spontanément votre contenu à quelqu\'un dont l\'opinion professionnelle vous importe ?',help:'Un ancien patron, un mentor, un client exigeant.',labels:['Jamais','Rarement','Parfois','Souvent','Systématiquement']},
+      {id:'f3',text:'Dans 5 ans, serez-vous fier de ce que vous construisez aujourd\'hui ?',help:'Imaginez-vous regarder votre contenu actuel avec le recul du temps.',labels:['J\'aurai honte','Probablement pas','Incertain','Probablement','Certainement']},
+      {id:'f4',text:'Si votre contenu était publié sous votre vrai nom dans un journal national, changeriez-vous quelque chose ?',help:'Ce test révèle l\'écart entre votre marque en ligne et votre identité réelle.',labels:['Je changerais tout','Beaucoup','Quelques choses','Presque rien','Rien du tout']},
+      {id:'f5',text:'Quand vous publiez un contenu, quel sentiment domine ?',labels:['Gêne ou anxiété','Soulagement','Indifférence','Satisfaction','Fierté et excitation']},
+      {id:'f6',text:'Défendriez-vous les idées de votre contenu lors d\'un dîner avec des experts de votre domaine ?',help:'Face à des pairs sceptiques, pas devant des fans acquis.',labels:['Non, j\'éviterais','Difficilement','Avec réserve','Avec confiance','Conviction totale']},
+    ]
+  },
+  { key:'A', icon:'🎭', title:'Authenticité', subtitle:'Votre marque vous ressemble-t-elle ? L\'inauthenticité est le carburant le plus toxique du burnout : jouer un personnage qui n\'est pas vous consomme une énergie considérable.',
+    questions:[
+      {id:'a1',text:'Parlez-vous de sujets qui vous passionnent vraiment, ou de ce qui est tendance ?',labels:['Uniquement tendances','Surtout tendances','Un mélange','Surtout passions','Uniquement passions']},
+      {id:'a2',text:'Votre contenu reflète-t-il qui vous êtes dans la vraie vie ?',help:'Quelqu\'un qui vous connaît reconnaîtrait-il votre personnalité dans votre contenu ?',labels:['Pas du tout','Peu','Partiellement','En grande partie','Parfaitement']},
+      {id:'a3',text:'Montrez-vous différentes facettes de votre personnalité, ou une version unidimensionnelle ?',labels:['Un seul angle','Très peu','Quelques facettes','Plusieurs facettes','Ma complexité entière']},
+      {id:'a4',text:'Si on ne vous connaissait qu\'à travers votre contenu, aurait-on une image fidèle de vous ?',labels:['Image fausse','Très partielle','Correcte','Assez fidèle','Très fidèle']},
+      {id:'a5',text:'Avez-vous déjà publié un contenu que vous ne pensiez pas vraiment, juste pour l\'engagement ?',labels:['Très souvent','Régulièrement','Parfois','Rarement','Jamais']},
+      {id:'a6',text:'Vos sujets de contenu sont-ils les mêmes que ceux dont vous parlez naturellement avec vos amis ?',help:'Le « test du dîner » : ces thèmes surgissent-ils spontanément dans vos conversations ?',labels:['Aucun lien','Peu de lien','Quelques recoupements','Beaucoup','Ce sont les mêmes']},
+    ]
+  },
+  { key:'D', icon:'⏳', title:'Durabilité', subtitle:'Votre marque est-elle construite pour durer ? Un positionnement que vous ne pouvez pas tenir pendant 5 ans est un positionnement qui va craquer.',
+    questions:[
+      {id:'d1',text:'Pouvez-vous imaginer parler de ces sujets dans 10 ans ?',labels:['Impossible','Difficilement','Peut-être','Probablement','Certainement']},
+      {id:'d2',text:'Votre rythme de publication actuel est-il tenable à long terme ?',labels:['Déjà à bout','Effort excessif','Demande discipline','Gérable','Confortable']},
+      {id:'d3',text:'Avez-vous des limites claires entre création de contenu et vie personnelle ?',labels:['Aucune limite','Très floues','En cours','Assez claires','Très claires']},
+      {id:'d4',text:'Si vous arrêtiez de publier 3 semaines, que ressentiriez-vous ?',help:'Votre réponse révèle votre dépendance émotionnelle aux métriques.',labels:['Panique totale','Forte anxiété','Inconfort modéré','Léger inconfort','Sérénité']},
+      {id:'d5',text:'Créer du contenu vous donne-t-il de l\'énergie ou vous en prend-il ?',labels:['M\'épuise','Me fatigue souvent','Ça dépend','Souvent de l\'énergie','Toujours de l\'énergie']},
+      {id:'d6',text:'Quel ratio « envie » vs. « obligation » sur vos 10 derniers contenus ?',help:'Combien avez-vous créés par envie plutôt que par devoir ?',labels:['0-2 par envie','3-4','5-6','7-8','9-10 par envie']},
+    ]
+  },
+  { key:'V', icon:'💎', title:'Valeur', subtitle:'Votre marque crée-t-elle de la valeur réelle ? Vous pouvez être fier, authentique et durable, mais si votre contenu ne résout aucun problème, personne ne vous suivra.',
+    questions:[
+      {id:'v1',text:'Quels problèmes concrets résolvez-vous pour votre audience ?',help:'Écrivez les 2-3 problèmes les plus fréquents. Si vous n\'en trouvez pas, c\'est un signal.',type:'open',placeholder:'Ex : Mes clients ne savent pas comment se positionner sur LinkedIn...'},
+      {id:'v1b',text:'Avez-vous une idée claire des problèmes que votre audience cherche à résoudre ?',labels:['Aucune idée','Très vague','Idée générale','Assez précise','Très précise, validée']},
+      {id:'v2',text:'Quelqu\'un recommanderait-il votre contenu à un ami en disant « tu dois absolument suivre cette personne » ?',labels:['Très improbable','Peu probable','Possible','Probable','Ça arrive déjà']},
+      {id:'v3',text:'Quelle transformation votre contenu permet-il à votre audience ?',help:'De quel état A vers quel état B les emmenez-vous ?',type:'open',placeholder:'Ex : De « je ne sais pas par où commencer » à « j\'ai un plan clair »...'},
+      {id:'v3b',text:'Votre audience vous dit-elle spontanément que votre contenu l\'a aidée concrètement ?',labels:['Jamais','Très rarement','Parfois','Régulièrement','Très souvent']},
+      {id:'v4',text:'Si vous disparaissiez d\'internet demain, votre audience remarquerait-elle votre absence ?',help:'Ce test mesure l\'impact réel de votre présence.',labels:['Personne','Quelques-uns','Mon cercle proche','Une partie','On me chercherait']},
+    ]
+  },
+];
+
+// ══════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════
+let currentDim = 0;
+const answers = {};
+const quizEl = document.getElementById('quiz');
+const dotsEl = document.getElementById('dimDots');
+
+function buildQuiz(){
+  DIMS.forEach((dim,di)=>{
+    // dots
+    const dot = document.createElement('div');
+    dot.className = 'dim-dot' + (di===0?' active':'');
+    dot.dataset.dim = di;
+    dotsEl.appendChild(dot);
+
+    // section
+    const sec = document.createElement('div');
+    sec.className = 'dim-section' + (di===0?' active':'');
+    sec.dataset.dimension = di;
+
+    let html = `<div class="dim-hdr"><div class="num">Dimension ${di+1} sur 4</div><h3>${dim.icon} ${dim.title}</h3><p>${dim.subtitle}</p></div>`;
+
+    dim.questions.forEach(q=>{
+      html += `<div class="qblock" data-q="${q.id}"><div class="qtxt">${q.text}</div>`;
+      if(q.help) html += `<div class="qhelp">${q.help}</div>`;
+      if(q.type==='open'){
+        html += `<textarea class="open-field" data-id="${q.id}" placeholder="${q.placeholder||''}"></textarea>`;
+      } else {
+        html += '<div class="likert">';
+        q.labels.forEach((l,li)=>{
+          html += `<label data-name="${q.id}" data-val="${li+1}" onclick="selectOpt(this)"><input type="radio" name="${q.id}" value="${li+1}"><span>${l}</span></label>`;
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+    });
+
+    // nav
+    html += '<div class="warning" id="warn'+di+'">Veuillez répondre à toutes les questions avant de continuer.</div>';
+    html += '<div class="nav-buttons">';
+    if(di>0) html += '<button class="btn btn-prev" onclick="goDim('+(di-1)+')">← Retour</button>'; else html += '<div></div>';
+    if(di<3) html += '<button class="btn btn-next" onclick="tryNext('+di+')">Dimension suivante →</button>';
+    else html += '<button class="btn btn-submit" onclick="tryNext('+di+')">Voir mes résultats →</button>';
+    html += '</div>';
+
+    sec.innerHTML = html;
+    quizEl.appendChild(sec);
+  });
+}
+
+function selectOpt(label){
+  const name = label.dataset.name;
+  document.querySelectorAll(`label[data-name="${name}"]`).forEach(l=>l.classList.remove('selected'));
+  label.classList.add('selected');
+  label.querySelector('input').checked = true;
+  answers[name] = parseInt(label.dataset.val);
+}
+
+function dimComplete(di){
+  const dim = DIMS[di];
+  for(const q of dim.questions){
+    if(q.type==='open') continue;
+    if(!answers[q.id]) return false;
+  }
+  return true;
+}
+
+function tryNext(di){
+  const warn = document.getElementById('warn'+di);
+  if(!dimComplete(di)){
+    warn.style.display='block';
+    setTimeout(()=>warn.style.display='none',3000);
+    return;
+  }
+  // save open fields
+  DIMS[di].questions.filter(q=>q.type==='open').forEach(q=>{
+    const ta = document.querySelector(`textarea[data-id="${q.id}"]`);
+    if(ta) answers[q.id+'_text'] = ta.value;
+  });
+  if(di<3) goDim(di+1); else showResults();
+}
+
+function goDim(di){
+  currentDim = di;
+  document.querySelectorAll('.dim-section').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.dim-section[data-dimension="${di}"]`).classList.add('active');
+  document.querySelectorAll('.dim-dot').forEach((d,i)=>{
+    d.className='dim-dot';
+    if(i<di) d.classList.add('done');
+    if(i===di) d.classList.add('active');
+  });
+  const pct = Math.round((di/4)*100);
+  document.getElementById('pFill').style.width = pct+'%';
+  document.getElementById('pPct').textContent = pct+' %';
+  document.getElementById('pLabel').textContent = 'Dimension '+(di+1)+' sur 4';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function updateProgress(){
+  const total = DIMS.reduce((s,d)=>s+d.questions.filter(q=>q.type!=='open').length,0);
+  const answered = Object.keys(answers).filter(k=>!k.endsWith('_text')).length;
+  const pct = Math.round((answered/total)*100);
+  document.getElementById('pFill').style.width = pct+'%';
+  document.getElementById('pPct').textContent = pct+' %';
+}
+
+// ══════════════════════════════════════════
+// RESULTS
+// ══════════════════════════════════════════
+const DIAGNOSTICS = {
+  F:{
+    low:{title:'Fierté en danger',text:'Vous construisez une marque dont vous n\'êtes pas fier. C\'est le chemin le plus court vers l\'abandon. Avant de publier quoi que ce soit de nouveau, posez-vous cette question : « Est-ce que j\'enverrais ça à mon mentor ? » Si la réponse est non, retravaillez ou abandonnez le sujet.',action:'Faites le « test de la honte » : montrez vos 3 derniers contenus à quelqu\'un dont l\'opinion compte. Notez sa réaction honnête.', actionIcon:'🪞'},
+    mid:{title:'Fierté fragile',text:'Vous avez des moments de fierté, mais aussi des contenus que vous n\'assumez pas pleinement. Cette inconstance crée une dissonance qui vous fatigue à long terme. Identifiez le type de contenu qui vous rend fier et éliminez progressivement le reste.',action:'Classez vos 10 derniers contenus en « fier » et « pas fier ». Cherchez le pattern : qu\'est-ce qui différencie les deux catégories ?',actionIcon:'📋'},
+    high:{title:'Fierté solide',text:'Vous construisez une marque que vous assumez pleinement. C\'est une fondation excellente pour la durabilité. Maintenez ce standard et n\'acceptez jamais de le baisser pour des raisons de performance.',action:'Utilisez votre fierté comme filtre de publication. Avant chaque contenu, demandez-vous : « Est-ce au niveau de ce que j\'ai fait de mieux ? »',actionIcon:'🏆'},
+  },
+  A:{
+    low:{title:'Authenticité critique',text:'Votre marque est un personnage, pas vous. Vous jouez un rôle que l\'algorithme ou vos concurrents vous ont dicté. C\'est épuisant et c\'est la principale cause de burnout. Il est urgent de reconnecter votre contenu avec qui vous êtes réellement.',action:'Listez 5 choses dont vous parlez naturellement avec vos amis et qui n\'apparaissent jamais dans votre contenu. Intégrez-en une dans votre prochain post.',actionIcon:'🎭'},
+    mid:{title:'Authenticité partielle',text:'Votre contenu montre une partie de qui vous êtes, mais vous censurez des facettes importantes de votre personnalité. Vous êtes « partiellement vous », ce qui crée une fatigue subtile mais réelle.',action:'Identifiez un sujet que vous n\'osez pas aborder par peur du jugement. Testez-le dans un format à faible risque (story, post court).',actionIcon:'🔓'},
+    high:{title:'Authenticité forte',text:'Votre marque vous ressemble. Votre audience suit une personne, pas un personnage. C\'est un avantage compétitif majeur : personne ne peut copier qui vous êtes.',action:'Continuez à montrer votre complexité. Le prochain contenu qui « sort de votre niche » mais qui vous passionne : publiez-le sans hésiter.',actionIcon:'✨'},
+  },
+  D:{
+    low:{title:'Durabilité en péril',text:'Votre rythme actuel n\'est pas tenable. Vous montrez plusieurs signes de burnout imminent : absence de limites, dépendance aux métriques, création par obligation. Sans changement rapide, vous abandonnerez dans les 3 à 6 prochains mois.',action:'Cette semaine, prenez une décision concrète : réduisez votre fréquence de publication de 30 %. Observez si votre envie de créer revient.',actionIcon:'🚨'},
+    mid:{title:'Durabilité sous pression',text:'Vous tenez, mais ça demande un effort qui n\'est pas naturel. Certains signaux d\'alerte sont présents. Votre système fonctionne à court terme mais risque de craquer sur la durée.',action:'Identifiez la tâche de création qui vous épuise le plus. Déléguez-la, automatisez-la, ou supprimez-la de votre process.',actionIcon:'⚙️'},
+    high:{title:'Durabilité solide',text:'Vous avez trouvé un rythme qui vous convient, avec des limites claires et de l\'énergie pour créer. C\'est le signe que vos fondations sont saines.',action:'Planifiez une pause préventive de 2 semaines dans les 3 prochains mois. Pas parce que vous en avez besoin, mais pour prouver que votre marque survit sans vous.',actionIcon:'🌿'},
+  },
+  V:{
+    low:{title:'Valeur insuffisante',text:'Votre contenu ne résout pas de problème clair pour votre audience. Vous créez peut-être du « contenu intéressant » mais pas du « contenu utile ». Sans valeur tangible, vous n\'attirerez ni clients ni audience fidèle.',action:'Contactez 3 personnes de votre audience cette semaine. Demandez-leur : « Quel est votre plus gros problème en ce moment dans [votre domaine] ? » Notez leurs mots exacts.',actionIcon:'🎯'},
+    mid:{title:'Valeur en construction',text:'Vous apportez de la valeur, mais elle n\'est pas encore assez claire ou régulière. Votre audience sait que vous êtes intéressant, mais ne sait pas encore précisément ce que vous résolvez pour elle.',action:'Formulez en une phrase : « J\'aide [qui] à passer de [état A] à [état B]. » Testez cette phrase auprès de 5 personnes.',actionIcon:'🔍'},
+    high:{title:'Valeur reconnue',text:'Votre audience sait pourquoi elle vous suit et vous le dit. Votre contenu crée une transformation concrète. C\'est le signe d\'une marque qui a trouvé son « product-market fit ».',action:'Documentez les retours positifs que vous recevez. Ils alimenteront votre banque de crédibilité (chapitre 2) et renforceront votre conviction dans les moments de doute.',actionIcon:'💎'},
+  },
+};
+
+function dimScore(key){
+  const dim = DIMS.find(d=>d.key===key);
+  let sum=0, count=0;
+  dim.questions.forEach(q=>{
+    if(q.type!=='open' && answers[q.id]){ sum+=answers[q.id]; count++; }
+  });
+  return {sum, count, max:count*5, pct:count?Math.round((sum/(count*5))*100):0};
+}
+
+function getLevel(pct){ return pct<47?'low':pct<74?'mid':'high'; }
+function getLevelClass(pct){ return pct<47?'sc-low':pct<74?'sc-mid':'sc-high'; }
+function getLevelLabel(pct){ return pct<47?'À risque':pct<74?'À surveiller':'Solide'; }
+function barColor(pct){ return pct<47?'var(--red)':pct<74?'var(--amber)':'var(--green)'; }
+
+function profileName(total){
+  const pct = Math.round((total/120)*100);
+  if(pct<40) return {name:'Flamme en danger 🔴',cls:'profile-danger',desc:'Votre marque repose sur des fondations fragiles. Le risque d\'abandon dans les 6 prochains mois est élevé. Ce résultat n\'est pas un jugement : c\'est une information. Mieux vaut le savoir maintenant que le découvrir par l\'épuisement.'};
+  if(pct<60) return {name:'Flamme vacillante 🟠',cls:'profile-warning',desc:'Votre marque a des points forts mais aussi des vulnérabilités. Certaines dimensions nécessitent une attention immédiate pour éviter l\'épuisement progressif.'};
+  if(pct<80) return {name:'Flamme stable 🟢',cls:'profile-good',desc:'Vous construisez sur des fondations saines. Quelques ajustements peuvent renforcer votre durabilité, mais vous êtes sur la bonne trajectoire.'};
+  return {name:'Flamme vive 🔵',cls:'profile-excellent',desc:'Votre marque est alignée avec qui vous êtes. Fierté, authenticité, durabilité et valeur sont au rendez-vous. Maintenez ce cap et ne sacrifiez jamais ces fondations pour des gains à court terme.'};
+}
+
+function showResults(){
+  document.getElementById('progressBar').style.display='none';
+  quizEl.style.display='none';
+  const resEl = document.getElementById('results');
+  resEl.style.display='block';
+
+  const scores = {};
+  let total = 0;
+  ['F','A','D','V'].forEach(k=>{ scores[k]=dimScore(k); total+=scores[k].sum; });
+  const profile = profileName(total);
+  const totalPct = Math.round((total/120)*100);
+
+  // circumference for SVG ring
+  const circ = 2*Math.PI*64;
+  const offset = circ - (circ*totalPct/100);
+
+  let html = `
+  <div class="res-header">
+    <div class="profile-badge ${profile.cls}">${profile.name}</div>
+    <div class="score-circle">
+      <svg class="score-ring" viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="64"/><circle class="fg" cx="70" cy="70" r="64" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"/></svg>
+      <div class="number">${total}</div><div class="of">/ 120</div>
+    </div>
+    <h2>Votre diagnostic d'alignement</h2>
+    <p>${profile.desc}</p>
+  </div>
+
+  <div class="radar-section">
+    <h3>Votre profil en 4 dimensions</h3>
+    <canvas id="radar" width="380" height="380"></canvas>
+  </div>`;
+
+  // Per-dimension results
+  const dimMeta = [{key:'F',icon:'🪞',title:'Fierté'},{key:'A',icon:'🎭',title:'Authenticité'},{key:'D',icon:'⏳',title:'Durabilité'},{key:'V',icon:'💎',title:'Valeur'}];
+  dimMeta.forEach(dm=>{
+    const s = scores[dm.key];
+    const lvl = getLevel(s.pct);
+    const diag = DIAGNOSTICS[dm.key][lvl];
+    html += `
+    <div class="dim-result">
+      <div class="dim-result-hdr">
+        <h4>${dm.icon} ${dm.title}</h4>
+        <span class="score-badge ${getLevelClass(s.pct)}">${s.sum}/${s.max} · ${getLevelLabel(s.pct)}</span>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%;background:${barColor(s.pct)}"></div></div>
+      <p>${diag.text}</p>
+      <div class="diagnostic">
+        <strong>${diag.actionIcon} Action recommandée</strong>
+        <p>${diag.action}</p>
+      </div>
+    </div>`;
+  });
+
+  // Action plan
+  const weakest = dimMeta.slice().sort((a,b)=>scores[a.key].pct - scores[b.key].pct);
+  html += `
+  <div class="action-plan">
+    <h3>Votre plan d'action prioritaire</h3>
+    <p style="font-size:14px;color:var(--text-light);margin-bottom:16px">Basé sur vos résultats, voici l'ordre dans lequel travailler vos dimensions, de la plus urgente à la plus solide :</p>`;
+  weakest.forEach((dm,i)=>{
+    const s = scores[dm.key];
+    const lvl = getLevel(s.pct);
+    const diag = DIAGNOSTICS[dm.key][lvl];
+    const urgency = i===0?'🔴 Priorité immédiate':i===1?'🟠 Priorité haute':i===2?'🟡 À surveiller':'🟢 Maintenir';
+    html += `
+    <div class="action-item">
+      <div class="action-icon" style="background:var(--sage-pale)">${diag.actionIcon}</div>
+      <div><h5>${urgency} : ${dm.title} (${s.pct} %)</h5><p>${diag.action}</p></div>
+    </div>`;
+  });
+  html += '</div>';
+
+  // Open field reflections
+  const v1t = answers['v1_text']||'';
+  const v3t = answers['v3_text']||'';
+  if(v1t || v3t){
+    html += `<div class="dim-result"><div class="dim-result-hdr"><h4>📝 Vos réflexions</h4></div>`;
+    if(v1t) html += `<p style="margin-bottom:8px"><strong>Problèmes que vous résolvez :</strong> ${v1t.replace(/</g,'&lt;')}</p>`;
+    if(v3t) html += `<p><strong>Transformation que vous proposez :</strong> ${v3t.replace(/</g,'&lt;')}</p>`;
+    html += '</div>';
+  }
+
+  // Benchmark
+  html += `
+  <div class="dim-result">
+    <div class="dim-result-hdr"><h4>📊 Repères de lecture</h4></div>
+    <table style="width:100%;font-size:13px;color:var(--text-light);border-collapse:collapse;margin-top:8px">
+    <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:600;color:var(--text)">0-47 points</td><td>Flamme en danger. Risque d'abandon élevé dans les 6 mois.</td></tr>
+    <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:600;color:var(--text)">48-71 points</td><td>Flamme vacillante. Des vulnérabilités à corriger.</td></tr>
+    <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 0;font-weight:600;color:var(--text)">72-95 points</td><td>Flamme stable. Bonne trajectoire, ajustements mineurs.</td></tr>
+    <tr><td style="padding:8px 0;font-weight:600;color:var(--text)">96-120 points</td><td>Flamme vive. Alignement fort. Maintenez le cap.</td></tr>
+    </table>
+    <p style="margin-top:12px;font-size:13px;font-style:italic">Refaites ce test tous les 3 mois. Un score qui descend est un signal d'alerte ; un score qui monte est la preuve que vous ajustez bien.</p>
+  </div>`;
+
+  html += `
+  <div class="dl-section">
+    <p>Sauvegardez vos résultats pour les comparer dans 3 mois.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-dl" onclick="downloadResults()">📋 Copier / Imprimer</button>
+      <button class="btn btn-dl" onclick="downloadWord()" style="background:var(--sage)">📥 Télécharger en Word (.doc)</button>
+    </div>
+  </div>`;
+
+  resEl.innerHTML = html;
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(()=>drawRadar(scores),300);
+}
+
+// ══════════════════════════════════════════
+// RADAR CHART (pure canvas)
+// ══════════════════════════════════════════
+function drawRadar(scores){
+  const canvas = document.getElementById('radar');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, R = 150;
+  const labels = ['Fierté','Authenticité','Durabilité','Valeur'];
+  const vals = ['F','A','D','V'].map(k=>scores[k].pct/100);
+  const n = 4;
+  const angleStep = (2*Math.PI)/n;
+  const startAngle = -Math.PI/2;
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid
+  [0.25,0.5,0.75,1].forEach(level=>{
+    ctx.beginPath();
+    for(let i=0;i<=n;i++){
+      const a = startAngle + i*angleStep;
+      const x = cx + R*level*Math.cos(a);
+      const y = cy + R*level*Math.sin(a);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Axes
+  for(let i=0;i<n;i++){
+    const a = startAngle + i*angleStep;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+R*Math.cos(a), cy+R*Math.sin(a));
+    ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+    ctx.stroke();
+  }
+
+  // Data polygon
+  ctx.beginPath();
+  vals.forEach((v,i)=>{
+    const a = startAngle + i*angleStep;
+    const x = cx + R*v*Math.cos(a);
+    const y = cy + R*v*Math.sin(a);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(74,107,93,0.2)';
+  ctx.fill();
+  ctx.strokeStyle = '#4A6B5D';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  // Dots
+  vals.forEach((v,i)=>{
+    const a = startAngle + i*angleStep;
+    const x = cx + R*v*Math.cos(a);
+    const y = cy + R*v*Math.sin(a);
+    ctx.beginPath();
+    ctx.arc(x,y,5,0,2*Math.PI);
+    ctx.fillStyle = '#4A6B5D';
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+
+  // Labels
+  ctx.font = '600 14px DM Sans, sans-serif';
+  ctx.fillStyle = '#2C2C2C';
+  ctx.textAlign = 'center';
+  labels.forEach((l,i)=>{
+    const a = startAngle + i*angleStep;
+    const lR = R + 28;
+    let x = cx + lR*Math.cos(a);
+    let y = cy + lR*Math.sin(a);
+    if(i===0) y -= 4;
+    if(i===2) y += 8;
+    ctx.fillText(l, x, y);
+    // score percentage
+    ctx.font = '500 12px DM Sans, sans-serif';
+    ctx.fillStyle = '#6B6B6B';
+    ctx.fillText(Math.round(vals[i]*100)+' %', x, y+16);
+    ctx.font = '600 14px DM Sans, sans-serif';
+    ctx.fillStyle = '#2C2C2C';
+  });
+}
+
+// ══════════════════════════════════════════
+// DOWNLOAD
+// ══════════════════════════════════════════
+function downloadResults(){
+  const scores = {};
+  let total = 0;
+  ['F','A','D','V'].forEach(k=>{ scores[k]=dimScore(k); total+=scores[k].sum; });
+  const profile = profileName(total);
+  const dimNames = {F:'Fierté',A:'Authenticité',D:'Durabilité',V:'Valeur'};
+  const date = new Date().toLocaleDateString('fr-FR');
+
+  let txt = `TEST D'ALIGNEMENT DE MARQUE PERSONNELLE\nDate : ${date}\n${'='.repeat(50)}\n\n`;
+  txt += `SCORE GLOBAL : ${total}/120 (${Math.round(total/120*100)} %)\nPROFIL : ${profile.name}\n${profile.desc}\n\n`;
+  txt += `${'_'.repeat(50)}\nDETAIL PAR DIMENSION\n${'_'.repeat(50)}\n\n`;
+
+  ['F','A','D','V'].forEach(k=>{
+    const s = scores[k];
+    const lvl = getLevel(s.pct);
+    const diag = DIAGNOSTICS[k][lvl];
+    txt += `${dimNames[k].toUpperCase()} : ${s.sum}/${s.max} (${s.pct} %) - ${getLevelLabel(s.pct)}\n`;
+    txt += `Diagnostic : ${diag.text}\n`;
+    txt += `Action : ${diag.action}\n\n`;
+  });
+
+  const v1t = answers['v1_text']||'';
+  const v3t = answers['v3_text']||'';
+  if(v1t||v3t){
+    txt += `${'_'.repeat(50)}\nVOS REFLEXIONS\n${'_'.repeat(50)}\n\n`;
+    if(v1t) txt += `Problemes resolus : ${v1t}\n\n`;
+    if(v3t) txt += `Transformation proposee : ${v3t}\n\n`;
+  }
+
+  txt += `${'_'.repeat(50)}\nPLAN D'ACTION PRIORITAIRE\n${'_'.repeat(50)}\n\n`;
+  const weakest = ['F','A','D','V'].sort((a,b)=>scores[a].pct-scores[b].pct);
+  weakest.forEach((k,i)=>{
+    const lvl = getLevel(scores[k].pct);
+    const diag = DIAGNOSTICS[k][lvl];
+    const urgency = i===0?'PRIORITE IMMEDIATE':i===1?'PRIORITE HAUTE':i===2?'A SURVEILLER':'MAINTENIR';
+    txt += `${i+1}. ${urgency} : ${dimNames[k]} (${scores[k].pct} %)\n   > ${diag.action}\n\n`;
+  });
+
+  txt += `\nRefaites ce test dans 3 mois pour mesurer votre progression.\n`;
+
+  // Open in new window for copy/save instead of blob download (blocked in sandboxed environments)
+  const win = window.open('','_blank','width=700,height=600');
+  if(win){
+    win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Resultats - Test d'alignement</title><style>body{font-family:monospace;white-space:pre-wrap;padding:32px;background:#F5F2ED;color:#2C2C2C;font-size:14px;line-height:1.6}h1{font-family:sans-serif;font-size:18px;margin-bottom:16px}.actions{font-family:sans-serif;margin-bottom:20px;padding:16px;background:#E8EDE9;border-radius:8px;font-size:14px}button{padding:10px 24px;background:#4A6B5D;color:#fff;border:none;border-radius:6px;font-size:14px;cursor:pointer;margin-right:8px}button:hover{background:#0F1F1F}</style></head><body><div class="actions"><strong>Pour sauvegarder :</strong> cliquez sur le bouton ci-dessous, ou faites Ctrl+A puis Ctrl+C pour tout copier.<br><br><button onclick="navigator.clipboard.writeText(document.getElementById('content').textContent).then(()=>this.textContent='Copie !')">Copier dans le presse-papier</button><button onclick="window.print()">Imprimer / PDF</button></div><pre id="content">${txt.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</pre></body></html>`);
+    win.document.close();
+  } else {
+    // Fallback: show in a modal overlay
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+    overlay.innerHTML = `<div style="background:#F5F2ED;border-radius:12px;padding:28px;max-width:700px;width:100%;max-height:80vh;overflow:auto;position:relative">
+      <button onclick="this.parentElement.parentElement.remove()" style="position:absolute;top:12px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;color:#6B6B6B">&times;</button>
+      <h3 style="font-family:DM Serif Display,serif;margin-bottom:12px;color:#4A6B5D">Vos resultats</h3>
+      <p style="font-size:13px;color:#6B6B6B;margin-bottom:12px">Selectionnez tout le texte ci-dessous (Ctrl+A) puis copiez-le (Ctrl+C).</p>
+      <textarea style="width:100%;height:400px;font-family:monospace;font-size:12px;padding:16px;border:1px solid #D5D0C8;border-radius:8px;background:#fff" readonly>${txt.replace(/</g,'&lt;')}</textarea>
+    </div>`;
+    document.body.appendChild(overlay);
+  }
+}
+
+// ══════════════════════════════════════════
+// DOWNLOAD WORD
+// Two methods: tries docx.js CDN first (production),
+// falls back to HTML-Word (sandbox/offline)
+// ══════════════════════════════════════════
+async function downloadWord(){
+  const btn = document.querySelector('[onclick="downloadWord()"]');
+  if(btn){btn.textContent='⏳ Génération...';btn.disabled=true;}
+
+  const scores = {};
+  let total = 0;
+  ['F','A','D','V'].forEach(k=>{ scores[k]=dimScore(k); total+=scores[k].sum; });
+  const profile = profileName(total);
+  const dimNames = {F:'Fierté',A:'Authenticité',D:'Durabilité',V:'Valeur'};
+  const date = new Date().toLocaleDateString('fr-FR');
+  const v1t = (answers['v1_text']||'').replace(/</g,'&lt;');
+  const v3t = (answers['v3_text']||'').replace(/</g,'&lt;');
+
+  // Build the HTML-Word content (works everywhere)
+  function buildHTMLWord(){
+    let h = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8">
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+@page{size:A4;margin:2cm}
+body{font-family:Arial,sans-serif;font-size:11pt;color:#2C2C2C;line-height:1.6}
+h1{font-family:Georgia,serif;font-size:18pt;color:#4A6B5D;margin-top:24pt;margin-bottom:8pt}
+h2{font-family:Georgia,serif;font-size:14pt;color:#4A6B5D;margin-top:18pt;margin-bottom:6pt}
+p{margin:0 0 6pt 0}
+table{border-collapse:collapse;width:100%;margin:8pt 0}
+td,th{padding:6pt 10pt;font-size:10pt;vertical-align:top}
+.sb{background:#E8EDE9;border-left:4pt solid #4A6B5D;padding:16pt 20pt;margin:12pt 0}
+.ab{background:#E8EDE9;border-left:4pt solid #4A6B5D;padding:10pt 16pt;margin:8pt 0}
+.nt{background:#F5F2ED;padding:10pt 16pt;margin:12pt 0;font-style:italic;color:#6B6B6B}
+.bl{color:#C45B4A;font-weight:bold}.bm{color:#D4943A;font-weight:bold}.bh{color:#4A8B6B;font-weight:bold}
+</style></head><body>
+<p style="font-family:Georgia,serif;font-size:22pt;color:#4A6B5D;font-weight:bold;margin-bottom:4pt">Test d'alignement de marque personnelle</p>
+<p style="font-size:10pt;color:#6B6B6B;font-style:italic">Chapitre 3 - Construire une marque qui ne vous consume pas</p>
+<p style="font-size:10pt;color:#6B6B6B">Date : ${date}</p>
+<div class="sb">
+<p style="font-family:Georgia,serif;font-size:14pt;color:#0F1F1F;font-weight:bold;margin-bottom:4pt">Score global</p>
+<p style="font-family:Georgia,serif;font-size:28pt;color:#4A6B5D;font-weight:bold;margin-bottom:4pt">${total} / 120 <span style="font-size:14pt;color:#6B6B6B">(${Math.round(total/120*100)} %)</span></p>
+<p style="font-weight:bold;margin-bottom:4pt">Profil : ${profile.name}</p>
+<p style="font-size:10pt;color:#6B6B6B">${profile.desc}</p>
+</div>
+<h1>Resume par dimension</h1>
+<table border="1" style="border-color:#D5D0C8">
+<tr style="background:#E0E8E2"><th style="color:#4A6B5D">Dimension</th><th style="color:#4A6B5D">Score</th><th style="color:#4A6B5D">Niveau</th><th style="color:#4A6B5D">Statut</th></tr>`;
+    ['F','A','D','V'].forEach(k=>{
+      const s=scores[k];const c=s.pct<47?'bl':s.pct<74?'bm':'bh';
+      h+=`<tr><td><b>${dimNames[k]}</b></td><td>${s.sum}/${s.max}</td><td class="${c}">${s.pct} %</td><td>${getLevelLabel(s.pct)}</td></tr>`;
+    });
+    h+=`</table><h1>Detail par dimension</h1>`;
+    ['F','A','D','V'].forEach(k=>{
+      const s=scores[k];const lvl=getLevel(s.pct);const diag=DIAGNOSTICS[k][lvl];
+      const c=s.pct<47?'bl':s.pct<74?'bm':'bh';
+      h+=`<h2>${dimNames[k]} : ${s.sum}/${s.max} (<span class="${c}">${s.pct} %</span>)</h2>`;
+      h+=`<p><b style="color:#4A6B5D">Diagnostic :</b> ${diag.text}</p>`;
+      h+=`<div class="ab"><p style="font-weight:bold;color:#4A6B5D;margin-bottom:4pt">Action recommandee</p><p>${diag.action}</p></div>`;
+    });
+    if(v1t||v3t){
+      h+=`<h1>Vos reflexions</h1>`;
+      if(v1t)h+=`<p><b>Problemes que vous resolvez :</b> ${v1t}</p>`;
+      if(v3t)h+=`<p><b>Transformation que vous proposez :</b> ${v3t}</p>`;
+    }
+    h+=`<h1>Plan d'action prioritaire</h1><p>Classement de la dimension la plus urgente a la plus solide :</p>`;
+    const w=['F','A','D','V'].sort((a,b)=>scores[a].pct-scores[b].pct);
+    w.forEach((k,i)=>{
+      const lvl=getLevel(scores[k].pct);const diag=DIAGNOSTICS[k][lvl];
+      const u=i===0?'PRIORITE IMMEDIATE':i===1?'PRIORITE HAUTE':i===2?'A SURVEILLER':'MAINTENIR';
+      h+=`<p><b style="color:#4A6B5D">${i+1}. ${u} : ${dimNames[k]} (${scores[k].pct} %)</b></p>`;
+      h+=`<p style="color:#6B6B6B;font-style:italic;margin-left:20pt;margin-bottom:10pt">&rarr; ${diag.action}</p>`;
+    });
+    h+=`<div class="nt">Refaites ce test tous les 3 mois. Un score qui descend est un signal d'alerte ; un score qui monte est la preuve que vous ajustez bien.</div></body></html>`;
+    return h;
+  }
+
+  // Convert string to base64 safely (handles UTF-8)
+  function toBase64(str){
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    bytes.forEach(b => binary += String.fromCharCode(b));
+    return btoa(binary);
+  }
+
+  // Try download
+  try {
+    const htmlContent = buildHTMLWord();
+    const b64 = toBase64(htmlContent);
+    const a = document.createElement('a');
+    a.href = 'data:application/vnd.ms-word;base64,' + b64;
+    a.download = 'test-alignement-' + date.replace(/\//g,'-') + '.doc';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    if(btn){btn.textContent='✅ Telecharge !';setTimeout(()=>{btn.textContent='📥 Telecharger en Word (.doc)';btn.disabled=false;},2000);}
+  } catch(e) {
+    console.error('Download error:', e);
+    // Fallback: open in new window
+    const htmlContent = buildHTMLWord();
+    const win = window.open('','_blank');
+    if(win){
+      win.document.write(htmlContent);
+      win.document.close();
+      if(btn){btn.textContent='📥 Telecharger en Word (.doc)';btn.disabled=false;}
+    } else {
+      if(btn){btn.textContent='❌ Popup bloque';btn.disabled=false;}
+    }
+  }
+}
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+buildQuiz();
+</script>
+</body>
+</html>
